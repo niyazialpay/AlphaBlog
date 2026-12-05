@@ -34,6 +34,11 @@ Route::post('/save/{post}', [PostController::class, 'save'])
     ->middleware([CheckPostType::class, MergePostTypeToRequest::class])
     ->can('edit', 'post');
 
+Route::post('/{post}/publish/toggle', [PostController::class, 'togglePublish'])
+    ->name('admin.post.publish.toggle')
+    ->middleware(CheckPostType::class)
+    ->can('edit', 'post');
+
 Route::post('/delete/bulk', [PostController::class, 'bulkDelete'])
     ->name('admin.post.delete.bulk');
 

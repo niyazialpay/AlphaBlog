@@ -114,6 +114,10 @@ return [
 
     'new_post' => 'New Post',
     'published' => 'Published',
+    'publish' => 'Publish',
+    'unpublish' => 'Unpublish',
+    'success_publish' => 'Content published',
+    'success_unpublish' => 'Content unpublished',
     'trashed' => 'Trash',
     'send_to_google' => 'Submit to Google',
     'index_bulk_result' => ':queued queued, :skipped skipped',

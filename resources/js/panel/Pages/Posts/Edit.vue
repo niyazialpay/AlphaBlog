@@ -349,14 +349,14 @@ function toSeoUrl(textString) {
 }
 
 /*
- * Eski ekran `keyup`a bağlıydı ve slug'ı KOŞULSUZ eziyordu: kayıtlı yazıda da,
- * kullanıcı slug'ı elle düzenledikten sonra da. Davranış aynen korundu; tek
- * fark `input` olayı (fare ile yapıştırma ve IME girişini de kapsar, keyup
- * kapsamıyordu).
+ * Slug yalnızca henüz kaydedilmemiş yazıda başlıktan türetilir. Kayıtlı yazıda
+ * başlık değişse de URL korunur; kullanıcı isterse slug alanını elle değiştirir.
  */
 function onTitleInput(event) {
   form.title = event.target.value;
-  form.slug = toSeoUrl(form.title);
+  if (!props.post.id) {
+    form.slug = toSeoUrl(form.title);
+  }
 }
 
 /*

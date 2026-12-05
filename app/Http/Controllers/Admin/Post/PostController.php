@@ -361,11 +361,7 @@ class PostController extends Controller
                 $message = __('post.success');
             }
             $post->title = GetPost($request->post('title'));
-            if ($request->slug == null) {
-                $slug = Str::slug($request->post('title'));
-            } else {
-                $slug = Str::slug($request->post('slug'));
-            }
+            $slug = $this->uniqueSlug($request->post('slug') ?: $request->post('title'), $post->id);
             $post->slug = $slug;
             if ($request->hasFile('image') && $request->file('image')->isValid()) {
                 $ext = $request->file('image')->extension();
@@ -417,6 +413,35 @@ class PostController extends Controller
 
             return back()->with('error', $exception->getMessage());
         }
+    }
+
+    private function uniqueSlug(?string $source, ?int $ignoreId = null): string
+    {
+        $base = Str::slug((string) $source) ?: Str::random(8);
+        $slug = $base;
+        $suffix = 2;
+
+        while (Posts::withTrashed()
+            ->where('slug', $slug)
+            ->when($ignoreId, fn ($query) => $query->whereKeyNot($ignoreId))
+            ->exists()) {
+            $slug = $base.'-'.$suffix++;
+        }
+
+        return $slug;
+    }
+
+    public function togglePublish($type, Posts $post): RedirectResponse
+    {
+        if (! in_array($type, ['pages', 'blogs'], true)) {
+            abort(404);
+        }
+
+        $post->is_published = ! $post->is_published;
+        $post->save();
+        CacheClear::cacheClear();
+
+        return back()->with('success', $post->is_published ? __('post.success_publish') : __('post.success_unpublish'));
     }
 
     public function delete($type, Posts $post): RedirectResponse
@@ -574,11 +599,7 @@ class PostController extends Controller
             'file' => 'required|file|image|mimes:jpeg,png,jpg,gif,webp|max:51200',
         ]);
 
-        if ($request->slug == null) {
-            $slug = Str::slug($request->post('title'));
-        } else {
-            $slug = Str::slug($request->post('slug'));
-        }
+        $slug = $this->uniqueSlug($request->post('slug') ?: $request->post('title'), $post->id);
 
         if (! $post->id) {
             $post->title = GetPost($request->post('title')).' (draft)';

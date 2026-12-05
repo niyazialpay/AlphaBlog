@@ -231,6 +231,14 @@ async function destroy(row) {
   router.post(route('admin.post.delete', { type: props.type, post: row.id }), {}, { preserveScroll: true });
 }
 
+function togglePublish(row) {
+  router.post(
+    route('admin.post.publish.toggle', { type: props.type, post: row.id }),
+    {},
+    { preserveScroll: true },
+  );
+}
+
 async function restore(row) {
   router.post(route('admin.post.restore', { type: props.type, post: row.id }), {}, { preserveScroll: true });
 }
@@ -364,7 +372,7 @@ const list = computed(() => (tab.value === 'trashed' ? props.trashed : props.row
                   class="ml-1 text-[9px]"
                 ></i>
               </th>
-              <th class="w-[130px] px-3.5 py-2.5 text-right font-semibold">
+              <th class="w-[165px] px-3.5 py-2.5 text-right font-semibold">
                 {{ __('general.actions') }}
               </th>
             </tr>
@@ -467,6 +475,15 @@ const list = computed(() => (tab.value === 'trashed' ? props.trashed : props.row
                     >
                       <i class="fa-solid fa-images"></i>
                     </Link>
+                    <button
+                      v-if="row.can.edit"
+                      class="p-icon-btn"
+                      :class="row.is_published ? 'hover:!border-p-warn hover:!text-p-warn' : 'hover:!border-p-ok hover:!text-p-ok'"
+                      :title="row.is_published ? __('post.unpublish') : __('post.publish')"
+                      @click="togglePublish(row)"
+                    >
+                      <i :class="row.is_published ? 'fa-solid fa-eye-slash' : 'fa-solid fa-eye'"></i>
+                    </button>
                     <!-- Google index durumu: eski actions.blade.php:28 karsiligi. -->
                     <button
                       class="p-icon-btn"

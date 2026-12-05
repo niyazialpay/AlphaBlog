@@ -114,6 +114,10 @@ return [
 
     'new_post' => 'Yeni Yazı',
     'published' => 'Yayında',
+    'publish' => 'Yayınla',
+    'unpublish' => 'Yayından Kaldır',
+    'success_publish' => 'İçerik yayınlandı',
+    'success_unpublish' => 'İçerik yayından kaldırıldı',
     'trashed' => 'Çöp Kutusu',
     'send_to_google' => 'Google Index',
     'index_bulk_result' => ':queued gönderildi, :skipped atlandı',

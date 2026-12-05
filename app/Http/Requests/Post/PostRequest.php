@@ -25,21 +25,12 @@ class PostRequest extends FormRequest
                 $predefined_slugs[] = $item;
             }
         }
-        if ($this->id) {
-            $slug_unique = Rule::unique('posts', 'slug')
-                ->where('language', $this->input('language_code'))
-                ->whereNot('id', $this->input('id'));
-        } else {
-            $slug_unique = Rule::unique('posts', 'slug')
-                ->where('language', $this->input('language_code'));
-        }
 
         return [
             'title' => ['required', 'string'],
             'slug' => [
                 'nullable',
                 'string',
-                $slug_unique,
                 Rule::notIn($predefined_slugs),
             ],
             'content' => ['string', 'nullable'],

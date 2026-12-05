@@ -749,6 +749,15 @@
             "can:delete,post"
         ]
     },
+    "admin.post.publish.toggle": {
+        "uri": "admin/{type}/{post}/publish/toggle",
+        "methods": [
+            "POST"
+        ],
+        "gates": [
+            "can:edit,post"
+        ]
+    },
     "admin.post.qr.generate": {
         "uri": "admin/{type}/{post}/qr/generate",
         "methods": [
