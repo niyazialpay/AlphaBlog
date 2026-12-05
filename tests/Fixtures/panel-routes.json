@@ -513,7 +513,8 @@
             "PUT",
             "PATCH",
             "DELETE",
-            "OPTIONS"
+            "OPTIONS",
+            "QUERY"
         ],
         "gates": []
     },
@@ -802,7 +803,8 @@
             "PUT",
             "PATCH",
             "DELETE",
-            "OPTIONS"
+            "OPTIONS",
+            "QUERY"
         ],
         "gates": []
     },
@@ -1449,7 +1451,8 @@
             "PUT",
             "PATCH",
             "DELETE",
-            "OPTIONS"
+            "OPTIONS",
+            "QUERY"
         ],
         "gates": []
     },

@@ -7,6 +7,7 @@ use App\Models\Post\PostIndexingLog;
 use App\Models\Post\Posts;
 use App\Models\Settings\GeneralSettings;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Queue;
 use Tests\TestCase;
 
 class GoogleIndexingActionTest extends TestCase
@@ -16,6 +17,7 @@ class GoogleIndexingActionTest extends TestCase
     protected function setUp(): void
     {
         parent::setUp();
+        Queue::fake();
         GeneralSettings::firstOrCreate([], [
             'google_indexing_enabled' => true,
             'google_indexing_daily_limit' => 200,
